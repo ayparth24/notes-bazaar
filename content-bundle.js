@@ -26,7 +26,7 @@ export async function loadBundle() {
       description: item.description || '',
       fileName: item.downloadName || String(item.file).split('/').pop(),
       fileType: 'application/pdf',
-      fileSize: 0,
+      fileSize: Number(item.size) || 0,
       downloadCount: 0,
       ratingAvg: 0,
       ratingCount: 0,
