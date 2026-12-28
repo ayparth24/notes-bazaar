@@ -204,6 +204,7 @@ h2 { font-size: 19px; margin: 0 0 12px; }
   box-shadow: 0 0 22px -6px rgba(99, 102, 241, .95);
 }
 .chip.kind { background: rgba(255, 176, 32, .14); color: #ffd28a; border-color: rgba(255, 176, 32, .3); }
+.chip.official { background: rgba(34, 211, 238, .14); color: #96ecf9; border-color: rgba(34, 211, 238, .32); }
 
 .filters {
   display: grid;
@@ -242,6 +243,7 @@ h2 { font-size: 19px; margin: 0 0 12px; }
   box-shadow: 0 0 22px -6px rgba(99, 102, 241, .95);
 }
 .chip.kind { background: rgba(255, 176, 32, .14); color: #ffd28a; border-color: rgba(255, 176, 32, .3); }
+.chip.official { background: rgba(34, 211, 238, .14); color: #96ecf9; border-color: rgba(34, 211, 238, .32); }
 
 .filters { grid-template-columns: 1fr auto auto; align-items: center; }
 }

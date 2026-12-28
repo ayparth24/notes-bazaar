@@ -1,4 +1,5 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY, isConfigured } from './config.js';
+import { loadBundle, matchBundle, findBundled } from './content-bundle.js';
 import {
   esc, fmtBytes, timeAgo, starRow, toast, fileKind, initial, hueFor,
   CLASSES, SUBJECTS, MAX_FILE_BYTES, KINDS, kindShort, kindLabel
@@ -18,6 +19,7 @@ const state = {
   filter: { q: '', classLevel: '', sort: 'new', kind: 'notes' },
   authMode: 'login',
   isAdmin: false,
+  bundle: [],
   busy: false
 };
 
@@ -29,11 +31,15 @@ boot().catch((err) => {
 });
 
 async function boot() {
+  state.bundle = await loadBundle();
+
   if (isConfigured) {
     const { createSupabaseStore } = await import('./store-supabase.js');
     state.store = await createSupabaseStore(SUPABASE_URL, SUPABASE_ANON_KEY);
   } else {
     const { createDemoStore } = await import('./store-demo.js');
+    // Sample notes bhi rakhte hain: inhe rate/download kiya ja sakta hai,
+    // official material read-only hai.
     state.store = await createDemoStore();
   }
   state.user = state.store.getUser();
@@ -131,9 +137,11 @@ function cardHtml(n) {
       <span class="chip file">${esc(fileKind(n.fileType))}</span>
     </div>
     <div class="bottom">
-      <span class="rating-inline">★ ${n.ratingCount ? n.ratingAvg.toFixed(1) : '—'}
-        <span class="count">(${n.ratingCount})</span></span>
-      <span class="muted">· ${n.downloadCount} download${n.downloadCount === 1 ? '' : 's'}</span>
+      ${n.official
+        ? '<span class="chip official">Official</span><span class="muted">· ready to read</span>'
+        : `<span class="rating-inline">★ ${n.ratingCount ? n.ratingAvg.toFixed(1) : '—'}
+            <span class="count">(${n.ratingCount})</span></span>
+          <span class="muted">· ${n.downloadCount} download${n.downloadCount === 1 ? '' : 's'}</span>`}
       <span class="spacer"></span>
       <span>${esc(n.ownerName)}</span>
     </div>
@@ -208,7 +216,9 @@ async function paintNotes() {
   if (!box) return;
   try {
     const notes = await state.store.listNotes(state.filter);
-    box.innerHTML = notes.length ? notes.map(cardHtml).join('') : emptyHtml();
+    const official = matchBundle(state.bundle, state.filter);
+    const all = official.concat(notes);
+    box.innerHTML = all.length ? all.map(cardHtml).join('') : emptyHtml();
   } catch (err) {
     box.innerHTML = `<div class="notice err" style="grid-column:1/-1">${esc(err.message)}</div>`;
   }
@@ -234,15 +244,16 @@ function starsControl(note, mine) {
 }
 
 async function renderNote(id) {
-  const note = await state.store.getNote(id);
+  const isBundle = String(id).startsWith('bundle-');
+  const note = isBundle ? findBundled(state.bundle, id) : await state.store.getNote(id);
   if (!note) {
     view.innerHTML = `<div class="empty"><h3>Ye note nahi mili</h3>
       <p>Ho sakta hai uploader ne delete kar di ho.</p>
       <a class="btn" href="#/">Browse par wapas</a></div>`;
     return;
   }
-  const mine = Boolean(state.user && note.ownerId === state.user.id);
-  const canDelete = mine || state.isAdmin;
+  const mine = !isBundle && Boolean(state.user && note.ownerId === state.user.id);
+  const canDelete = !isBundle && (mine || state.isAdmin);
 
   view.innerHTML = `
     <a class="btn ghost sm" href="#/">← Wapas</a>
@@ -257,10 +268,12 @@ async function renderNote(id) {
           ${mine ? ' · <span class="chip">tumhari note</span>' : ''}
         </p>
         <div class="row" style="margin-bottom:6px">
-          <span class="rating-inline" style="font-size:15px">${starRow(note.ratingAvg)}
-            ${note.ratingCount ? note.ratingAvg.toFixed(1) : '—'}
-            <span class="count">(${note.ratingCount} rating${note.ratingCount === 1 ? '' : 's'})</span></span>
-          <span class="muted small" id="dl-count">· ${note.downloadCount} download${note.downloadCount === 1 ? '' : 's'}</span>
+          ${note.official
+            ? '<span class="chip official">Official material</span>'
+            : `<span class="rating-inline" style="font-size:15px">${starRow(note.ratingAvg)}
+                ${note.ratingCount ? note.ratingAvg.toFixed(1) : '—'}
+                <span class="count">(${note.ratingCount} rating${note.ratingCount === 1 ? '' : 's'})</span></span>
+               <span class="muted small" id="dl-count">· ${note.downloadCount} download${note.downloadCount === 1 ? '' : 's'}</span>`}
         </div>
         ${note.description ? `<p style="margin:12px 0 0">${esc(note.description)}</p>` : ''}
         <div class="actions">
@@ -271,8 +284,12 @@ async function renderNote(id) {
         <p class="small muted" style="margin:14px 0 0">${esc(note.fileName)} · ${esc(fileKind(note.fileType))} · ${esc(fmtBytes(note.fileSize))}</p>
       </div>
       <div class="panel">
-        <h2>Rating</h2>
-        ${starsControl(note, mine)}
+        ${note.official
+          ? `<h2>Official material</h2>
+             <p class="small muted">Ye chapter Notes Bazaar ne khud banaya hai, isliye read-only hai.
+             Rating aur delete sirf uploaded notes par milte hain.</p>`
+          : `<h2>Rating</h2>
+             ${starsControl(note, mine)}`}
         <div id="preview" style="margin-top:16px"></div>
       </div>
     </div>`;
@@ -283,8 +300,9 @@ async function doPreview(id) {
   if (!box) return;
   box.innerHTML = '<p class="loading">Preview khul raha hai…</p>';
   try {
-    const url = await state.store.previewUrl(id);
-    const note = await state.store.getNote(id);
+    const isBundle = String(id).startsWith('bundle-');
+    const url = isBundle ? findBundled(state.bundle, id).fileUrl : await state.store.previewUrl(id);
+    const note = isBundle ? findBundled(state.bundle, id) : await state.store.getNote(id);
     const kind = fileKind(note ? note.fileType : '');
     if (kind === 'PDF') {
       box.innerHTML = `<iframe class="preview-frame" src="${esc(url)}" title="Preview"></iframe>`;
@@ -625,9 +643,20 @@ document.addEventListener('click', async (e) => {
     const label = el.textContent;
     el.textContent = 'Download ho raha hai…';
     try {
-      await state.store.download(id);
+      if (String(id).startsWith('bundle-')) {
+        const item = findBundled(state.bundle, id);
+        if (!item) throw new Error('File nahi mili.');
+        const link = document.createElement('a');
+        link.href = item.fileUrl;
+        link.download = item.fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      } else {
+        await state.store.download(id);
+      }
       toast('Download shuru', 'ok');
-      const note = await state.store.getNote(id);
+      const note = String(id).startsWith('bundle-') ? null : await state.store.getNote(id);
       const counter = document.getElementById('dl-count');
       if (note && counter) {
         counter.textContent = `· ${note.downloadCount} download${note.downloadCount === 1 ? '' : 's'}`;

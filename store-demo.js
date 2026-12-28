@@ -117,8 +117,13 @@ const shape = (n, meId) => ({
 
 const sumOf = (n) => Object.values(n.ratings || {}).reduce((a, b) => a + b, 0);
 
-export async function createDemoStore() {
+export async function createDemoStore({ seedSamples = true } = {}) {
   let state = load();
+  if (!seedSamples && state.users.length === 0 && state.notes.every((n) => String(n.ownerId).startsWith('seed-user'))) {
+    // Bundled official material hai, to sample notes ki zarurat nahi.
+    state = { users: [], notes: [], session: state.session };
+    save(state);
+  }
   const listeners = [];
 
   const emit = () => listeners.forEach((cb) => cb(currentUser()));
