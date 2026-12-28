@@ -1,5 +1,125 @@
 [
   {
+    "file": "content/physics-ch01-notes (2).pdf",
+    "title": "Light Reflection and Refraction",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 1,
+    "description": "Class 10 Science, Chapter 1 — poore chapter ke notes, formulas aur important points ek jagah.",
+    "downloadName": "physics-ch01-notes.pdf"
+  },
+  {
+    "file": "content/physics-ch01-mindmap (2).pdf",
+    "title": "Light Reflection and Refraction — Mind map",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 1,
+    "description": "Class 10 Science, Chapter 1 — ek page ka mind map — revision se pehle 2 minute me poora chapter.",
+    "downloadName": "physics-ch01-mindmap.pdf"
+  },
+  {
+    "file": "content/physics-ch01-questions (2).pdf",
+    "title": "Light Reflection and Refraction — Practice questions",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 1,
+    "description": "Class 10 Science, Chapter 1 — practice questions with answers, board pattern ke hisaab se.",
+    "downloadName": "physics-ch01-questions.pdf"
+  },
+  {
+    "file": "content/physics-ch02-notes (2).pdf",
+    "title": "Human Eye and the Colourful World",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 2,
+    "description": "Class 10 Science, Chapter 2 — poore chapter ke notes, formulas aur important points ek jagah.",
+    "downloadName": "physics-ch02-notes.pdf"
+  },
+  {
+    "file": "content/physics-ch02-mindmap (2).pdf",
+    "title": "Human Eye and the Colourful World — Mind map",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 2,
+    "description": "Class 10 Science, Chapter 2 — ek page ka mind map — revision se pehle 2 minute me poora chapter.",
+    "downloadName": "physics-ch02-mindmap.pdf"
+  },
+  {
+    "file": "content/physics-ch02-questions (2).pdf",
+    "title": "Human Eye and the Colourful World — Practice questions",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 2,
+    "description": "Class 10 Science, Chapter 2 — practice questions with answers, board pattern ke hisaab se.",
+    "downloadName": "physics-ch02-questions.pdf"
+  },
+  {
+    "file": "content/physics-ch03-notes (2).pdf",
+    "title": "Electricity",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 3,
+    "description": "Class 10 Science, Chapter 3 — poore chapter ke notes, formulas aur important points ek jagah.",
+    "downloadName": "physics-ch03-notes.pdf"
+  },
+  {
+    "file": "content/physics-ch03-mindmap (2).pdf",
+    "title": "Electricity — Mind map",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 3,
+    "description": "Class 10 Science, Chapter 3 — ek page ka mind map — revision se pehle 2 minute me poora chapter.",
+    "downloadName": "physics-ch03-mindmap.pdf"
+  },
+  {
+    "file": "content/physics-ch03-questions (2).pdf",
+    "title": "Electricity — Practice questions",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 3,
+    "description": "Class 10 Science, Chapter 3 — practice questions with answers, board pattern ke hisaab se.",
+    "downloadName": "physics-ch03-questions.pdf"
+  },
+  {
+    "file": "content/physics-ch04-notes (2).pdf",
+    "title": "Magnetic Effects of Electric Current",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 4,
+    "description": "Class 10 Science, Chapter 4 — poore chapter ke notes, formulas aur important points ek jagah.",
+    "downloadName": "physics-ch04-notes.pdf"
+  },
+  {
+    "file": "content/physics-ch04-mindmap (2).pdf",
+    "title": "Magnetic Effects of Electric Current — Mind map",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 4,
+    "description": "Class 10 Science, Chapter 4 — ek page ka mind map — revision se pehle 2 minute me poora chapter.",
+    "downloadName": "physics-ch04-mindmap.pdf"
+  },
+  {
+    "file": "content/physics-ch04-questions (2).pdf",
+    "title": "Magnetic Effects of Electric Current — Practice questions",
+    "subject": "Physics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 4,
+    "description": "Class 10 Science, Chapter 4 — practice questions with answers, board pattern ke hisaab se.",
+    "downloadName": "physics-ch04-questions.pdf"
+  },
+  {
     "file": "content/chemistry-ch01-notes (2).pdf",
     "title": "Chemical Reactions and Equations",
     "subject": "Chemistry",
@@ -150,123 +270,453 @@
     "downloadName": "chemistry-ch05-questions.pdf"
   },
   {
-    "file": "content/physics-ch01-notes (2).pdf",
-    "title": "Light Reflection and Refraction",
-    "subject": "Physics",
+    "file": "content/mathematics-ch01-notes.pdf",
+    "downloadName": "mathematics-ch01-notes.pdf",
+    "title": "Real Numbers",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "notes",
     "chapter": 1,
-    "description": "Class 10 Science, Chapter 1 — poore chapter ke notes, formulas aur important points ek jagah.",
-    "downloadName": "physics-ch01-notes.pdf"
+    "description": "Class 10 Mathematics, Chapter 1 — poore chapter ke notes, formulas aur solved examples ek jagah."
   },
   {
-    "file": "content/physics-ch01-mindmap (2).pdf",
-    "title": "Light Reflection and Refraction — Mind map",
-    "subject": "Physics",
+    "file": "content/mathematics-ch01-mindmap.pdf",
+    "downloadName": "mathematics-ch01-mindmap.pdf",
+    "title": "Real Numbers — Mind map",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "mindmap",
     "chapter": 1,
-    "description": "Class 10 Science, Chapter 1 — ek page ka mind map — revision se pehle 2 minute me poora chapter.",
-    "downloadName": "physics-ch01-mindmap.pdf"
+    "description": "Class 10 Mathematics, Chapter 1 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
   },
   {
-    "file": "content/physics-ch01-questions (2).pdf",
-    "title": "Light Reflection and Refraction — Practice questions",
-    "subject": "Physics",
+    "file": "content/mathematics-ch01-questions.pdf",
+    "downloadName": "mathematics-ch01-questions.pdf",
+    "title": "Real Numbers — Practice questions",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "questions",
     "chapter": 1,
-    "description": "Class 10 Science, Chapter 1 — practice questions with answers, board pattern ke hisaab se.",
-    "downloadName": "physics-ch01-questions.pdf"
+    "description": "Class 10 Mathematics, Chapter 1 — practice questions with answers, board pattern ke hisaab se."
   },
   {
-    "file": "content/physics-ch02-notes (2).pdf",
-    "title": "Human Eye and the Colourful World",
-    "subject": "Physics",
+    "file": "content/mathematics-ch02-notes.pdf",
+    "downloadName": "mathematics-ch02-notes.pdf",
+    "title": "Polynomials",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "notes",
     "chapter": 2,
-    "description": "Class 10 Science, Chapter 2 — poore chapter ke notes, formulas aur important points ek jagah.",
-    "downloadName": "physics-ch02-notes.pdf"
+    "description": "Class 10 Mathematics, Chapter 2 — poore chapter ke notes, formulas aur solved examples ek jagah."
   },
   {
-    "file": "content/physics-ch02-mindmap (2).pdf",
-    "title": "Human Eye and the Colourful World — Mind map",
-    "subject": "Physics",
+    "file": "content/mathematics-ch02-mindmap.pdf",
+    "downloadName": "mathematics-ch02-mindmap.pdf",
+    "title": "Polynomials — Mind map",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "mindmap",
     "chapter": 2,
-    "description": "Class 10 Science, Chapter 2 — ek page ka mind map — revision se pehle 2 minute me poora chapter.",
-    "downloadName": "physics-ch02-mindmap.pdf"
+    "description": "Class 10 Mathematics, Chapter 2 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
   },
   {
-    "file": "content/physics-ch02-questions (2).pdf",
-    "title": "Human Eye and the Colourful World — Practice questions",
-    "subject": "Physics",
+    "file": "content/mathematics-ch02-questions.pdf",
+    "downloadName": "mathematics-ch02-questions.pdf",
+    "title": "Polynomials — Practice questions",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "questions",
     "chapter": 2,
-    "description": "Class 10 Science, Chapter 2 — practice questions with answers, board pattern ke hisaab se.",
-    "downloadName": "physics-ch02-questions.pdf"
+    "description": "Class 10 Mathematics, Chapter 2 — practice questions with answers, board pattern ke hisaab se."
   },
   {
-    "file": "content/physics-ch03-notes (2).pdf",
-    "title": "Electricity",
-    "subject": "Physics",
+    "file": "content/mathematics-ch03-notes.pdf",
+    "downloadName": "mathematics-ch03-notes.pdf",
+    "title": "Pair of Linear Equations",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "notes",
     "chapter": 3,
-    "description": "Class 10 Science, Chapter 3 — poore chapter ke notes, formulas aur important points ek jagah.",
-    "downloadName": "physics-ch03-notes.pdf"
+    "description": "Class 10 Mathematics, Chapter 3 — poore chapter ke notes, formulas aur solved examples ek jagah."
   },
   {
-    "file": "content/physics-ch03-mindmap (2).pdf",
-    "title": "Electricity — Mind map",
-    "subject": "Physics",
+    "file": "content/mathematics-ch03-mindmap.pdf",
+    "downloadName": "mathematics-ch03-mindmap.pdf",
+    "title": "Pair of Linear Equations — Mind map",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "mindmap",
     "chapter": 3,
-    "description": "Class 10 Science, Chapter 3 — ek page ka mind map — revision se pehle 2 minute me poora chapter.",
-    "downloadName": "physics-ch03-mindmap.pdf"
+    "description": "Class 10 Mathematics, Chapter 3 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
   },
   {
-    "file": "content/physics-ch03-questions (2).pdf",
-    "title": "Electricity — Practice questions",
-    "subject": "Physics",
+    "file": "content/mathematics-ch03-questions.pdf",
+    "downloadName": "mathematics-ch03-questions.pdf",
+    "title": "Pair of Linear Equations — Practice questions",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "questions",
     "chapter": 3,
-    "description": "Class 10 Science, Chapter 3 — practice questions with answers, board pattern ke hisaab se.",
-    "downloadName": "physics-ch03-questions.pdf"
+    "description": "Class 10 Mathematics, Chapter 3 — practice questions with answers, board pattern ke hisaab se."
   },
   {
-    "file": "content/physics-ch04-notes (2).pdf",
-    "title": "Magnetic Effects of Electric Current",
-    "subject": "Physics",
+    "file": "content/mathematics-ch04-notes.pdf",
+    "downloadName": "mathematics-ch04-notes.pdf",
+    "title": "Quadratic Equations",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "notes",
     "chapter": 4,
-    "description": "Class 10 Science, Chapter 4 — poore chapter ke notes, formulas aur important points ek jagah.",
-    "downloadName": "physics-ch04-notes.pdf"
+    "description": "Class 10 Mathematics, Chapter 4 — poore chapter ke notes, formulas aur solved examples ek jagah."
   },
   {
-    "file": "content/physics-ch04-mindmap (2).pdf",
-    "title": "Magnetic Effects of Electric Current — Mind map",
-    "subject": "Physics",
+    "file": "content/mathematics-ch04-mindmap.pdf",
+    "downloadName": "mathematics-ch04-mindmap.pdf",
+    "title": "Quadratic Equations — Mind map",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "mindmap",
     "chapter": 4,
-    "description": "Class 10 Science, Chapter 4 — ek page ka mind map — revision se pehle 2 minute me poora chapter.",
-    "downloadName": "physics-ch04-mindmap.pdf"
+    "description": "Class 10 Mathematics, Chapter 4 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
   },
   {
-    "file": "content/physics-ch04-questions (2).pdf",
-    "title": "Magnetic Effects of Electric Current — Practice questions",
-    "subject": "Physics",
+    "file": "content/mathematics-ch04-questions.pdf",
+    "downloadName": "mathematics-ch04-questions.pdf",
+    "title": "Quadratic Equations — Practice questions",
+    "subject": "Mathematics",
     "classLevel": "Class 10",
     "kind": "questions",
     "chapter": 4,
-    "description": "Class 10 Science, Chapter 4 — practice questions with answers, board pattern ke hisaab se.",
-    "downloadName": "physics-ch04-questions.pdf"
+    "description": "Class 10 Mathematics, Chapter 4 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch05-notes.pdf",
+    "downloadName": "mathematics-ch05-notes.pdf",
+    "title": "Arithmetic Progressions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 5,
+    "description": "Class 10 Mathematics, Chapter 5 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch05-mindmap.pdf",
+    "downloadName": "mathematics-ch05-mindmap.pdf",
+    "title": "Arithmetic Progressions — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 5,
+    "description": "Class 10 Mathematics, Chapter 5 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch05-questions.pdf",
+    "downloadName": "mathematics-ch05-questions.pdf",
+    "title": "Arithmetic Progressions — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 5,
+    "description": "Class 10 Mathematics, Chapter 5 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch06-notes.pdf",
+    "downloadName": "mathematics-ch06-notes.pdf",
+    "title": "Coordinate Geometry",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 6,
+    "description": "Class 10 Mathematics, Chapter 6 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch06-mindmap.pdf",
+    "downloadName": "mathematics-ch06-mindmap.pdf",
+    "title": "Coordinate Geometry — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 6,
+    "description": "Class 10 Mathematics, Chapter 6 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch06-questions.pdf",
+    "downloadName": "mathematics-ch06-questions.pdf",
+    "title": "Coordinate Geometry — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 6,
+    "description": "Class 10 Mathematics, Chapter 6 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch07-notes.pdf",
+    "downloadName": "mathematics-ch07-notes.pdf",
+    "title": "Triangles",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 7,
+    "description": "Class 10 Mathematics, Chapter 7 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch07-mindmap.pdf",
+    "downloadName": "mathematics-ch07-mindmap.pdf",
+    "title": "Triangles — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 7,
+    "description": "Class 10 Mathematics, Chapter 7 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch07-questions.pdf",
+    "downloadName": "mathematics-ch07-questions.pdf",
+    "title": "Triangles — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 7,
+    "description": "Class 10 Mathematics, Chapter 7 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch08-notes.pdf",
+    "downloadName": "mathematics-ch08-notes.pdf",
+    "title": "Circles",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 8,
+    "description": "Class 10 Mathematics, Chapter 8 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch08-mindmap.pdf",
+    "downloadName": "mathematics-ch08-mindmap.pdf",
+    "title": "Circles — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 8,
+    "description": "Class 10 Mathematics, Chapter 8 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch08-questions.pdf",
+    "downloadName": "mathematics-ch08-questions.pdf",
+    "title": "Circles — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 8,
+    "description": "Class 10 Mathematics, Chapter 8 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch09-notes.pdf",
+    "downloadName": "mathematics-ch09-notes.pdf",
+    "title": "Introduction to Trigonometry",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 9,
+    "description": "Class 10 Mathematics, Chapter 9 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch09-mindmap.pdf",
+    "downloadName": "mathematics-ch09-mindmap.pdf",
+    "title": "Introduction to Trigonometry — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 9,
+    "description": "Class 10 Mathematics, Chapter 9 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch09-questions.pdf",
+    "downloadName": "mathematics-ch09-questions.pdf",
+    "title": "Introduction to Trigonometry — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 9,
+    "description": "Class 10 Mathematics, Chapter 9 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch10-notes.pdf",
+    "downloadName": "mathematics-ch10-notes.pdf",
+    "title": "Trigonometric Identities",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 10,
+    "description": "Class 10 Mathematics, Chapter 10 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch10-mindmap.pdf",
+    "downloadName": "mathematics-ch10-mindmap.pdf",
+    "title": "Trigonometric Identities — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 10,
+    "description": "Class 10 Mathematics, Chapter 10 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch10-questions.pdf",
+    "downloadName": "mathematics-ch10-questions.pdf",
+    "title": "Trigonometric Identities — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 10,
+    "description": "Class 10 Mathematics, Chapter 10 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch11-notes.pdf",
+    "downloadName": "mathematics-ch11-notes.pdf",
+    "title": "Heights and Distances",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 11,
+    "description": "Class 10 Mathematics, Chapter 11 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch11-mindmap.pdf",
+    "downloadName": "mathematics-ch11-mindmap.pdf",
+    "title": "Heights and Distances — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 11,
+    "description": "Class 10 Mathematics, Chapter 11 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch11-questions.pdf",
+    "downloadName": "mathematics-ch11-questions.pdf",
+    "title": "Heights and Distances — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 11,
+    "description": "Class 10 Mathematics, Chapter 11 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch12-notes.pdf",
+    "downloadName": "mathematics-ch12-notes.pdf",
+    "title": "Areas Related to Circles",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 12,
+    "description": "Class 10 Mathematics, Chapter 12 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch12-mindmap.pdf",
+    "downloadName": "mathematics-ch12-mindmap.pdf",
+    "title": "Areas Related to Circles — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 12,
+    "description": "Class 10 Mathematics, Chapter 12 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch12-questions.pdf",
+    "downloadName": "mathematics-ch12-questions.pdf",
+    "title": "Areas Related to Circles — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 12,
+    "description": "Class 10 Mathematics, Chapter 12 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch13-notes.pdf",
+    "downloadName": "mathematics-ch13-notes.pdf",
+    "title": "Surface Areas and Volumes",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 13,
+    "description": "Class 10 Mathematics, Chapter 13 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch13-mindmap.pdf",
+    "downloadName": "mathematics-ch13-mindmap.pdf",
+    "title": "Surface Areas and Volumes — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 13,
+    "description": "Class 10 Mathematics, Chapter 13 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch13-questions.pdf",
+    "downloadName": "mathematics-ch13-questions.pdf",
+    "title": "Surface Areas and Volumes — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 13,
+    "description": "Class 10 Mathematics, Chapter 13 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch14-notes.pdf",
+    "downloadName": "mathematics-ch14-notes.pdf",
+    "title": "Statistics",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 14,
+    "description": "Class 10 Mathematics, Chapter 14 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch14-mindmap.pdf",
+    "downloadName": "mathematics-ch14-mindmap.pdf",
+    "title": "Statistics — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 14,
+    "description": "Class 10 Mathematics, Chapter 14 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch14-questions.pdf",
+    "downloadName": "mathematics-ch14-questions.pdf",
+    "title": "Statistics — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 14,
+    "description": "Class 10 Mathematics, Chapter 14 — practice questions with answers, board pattern ke hisaab se."
+  },
+  {
+    "file": "content/mathematics-ch15-notes.pdf",
+    "downloadName": "mathematics-ch15-notes.pdf",
+    "title": "Probability",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "notes",
+    "chapter": 15,
+    "description": "Class 10 Mathematics, Chapter 15 — poore chapter ke notes, formulas aur solved examples ek jagah."
+  },
+  {
+    "file": "content/mathematics-ch15-mindmap.pdf",
+    "downloadName": "mathematics-ch15-mindmap.pdf",
+    "title": "Probability — Mind map",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "mindmap",
+    "chapter": 15,
+    "description": "Class 10 Mathematics, Chapter 15 — ek page ka mind map — revision se pehle 2 minute me poora chapter."
+  },
+  {
+    "file": "content/mathematics-ch15-questions.pdf",
+    "downloadName": "mathematics-ch15-questions.pdf",
+    "title": "Probability — Practice questions",
+    "subject": "Mathematics",
+    "classLevel": "Class 10",
+    "kind": "questions",
+    "chapter": 15,
+    "description": "Class 10 Mathematics, Chapter 15 — practice questions with answers, board pattern ke hisaab se."
   }
 ]
