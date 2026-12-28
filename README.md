@@ -99,6 +99,20 @@ Dono stores ek hi interface dete hain (`signIn`, `listNotes`, `uploadNote`, `rat
 
 ---
 
+## Bundled official material
+
+`content/` folder me ready-made chapter material hai (Class 10 Science aur Mathematics:
+notes, mind maps, practice sets), aur `content/index.json` uska manifest hai.
+
+- Ye files repo me hain, kisi server par nahi — isliye GitHub Pages par turant chalti hain,
+  backend connect hone se pehle bhi.
+- App inhe read-only dikhata hai: koi delete ya rate nahi kar sakta, sirf padh aur download.
+- Naya material add karna ho to PDF `content/` me daalo aur `index.json` me ek entry likho
+  (`file`, `title`, `subject`, `classLevel`, `kind`, `chapter`, `description`).
+  `kind` teen me se ek: `notes`, `mindmap`, `questions`.
+
+---
+
 ## Database aur security
 
 `notes` aur `ratings` do tables hain, plus `profiles` (naam ke liye). Har note ka

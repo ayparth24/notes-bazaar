@@ -281,7 +281,9 @@ async function renderNote(id) {
           <button class="btn" data-action="preview" data-id="${esc(note.id)}">Preview</button>
           ${canDelete ? `<button class="btn danger" data-action="delete" data-id="${esc(note.id)}">Delete</button>` : ''}
         </div>
-        <p class="small muted" style="margin:14px 0 0">${esc(note.fileName)} · ${esc(fileKind(note.fileType))} · ${esc(fmtBytes(note.fileSize))}</p>
+        <p class="small muted" style="margin:14px 0 0">${esc(note.fileName)} · ${esc(fileKind(note.fileType))}${
+          note.fileSize ? ' · ' + esc(fmtBytes(note.fileSize)) : ''
+        }</p>
       </div>
       <div class="panel">
         ${note.official
