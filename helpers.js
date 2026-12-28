@@ -2,6 +2,25 @@
 
 export const CLASSES = ['Class 9', 'Class 10', 'Class 11', 'Class 12', 'College'];
 
+// Teen alag slots — browse me bhi, upload me bhi.
+export const KINDS = [
+  { id: 'notes', label: 'Notes', short: 'Notes' },
+  { id: 'questions', label: 'Practice questions', short: 'Questions' },
+  { id: 'mindmap', label: 'Mind maps', short: 'Mind map' }
+];
+
+export const KIND_IDS = KINDS.map((k) => k.id);
+
+export function kindLabel(id) {
+  const k = KINDS.find((x) => x.id === id);
+  return k ? k.label : 'Notes';
+}
+
+export function kindShort(id) {
+  const k = KINDS.find((x) => x.id === id);
+  return k ? k.short : 'Notes';
+}
+
 export const SUBJECTS = [
   'Physics', 'Chemistry', 'Maths', 'Biology', 'English', 'Hindi',
   'Economics', 'History', 'Geography', 'Computer Science',

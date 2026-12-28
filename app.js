@@ -1,7 +1,7 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY, isConfigured } from './config.js';
 import {
   esc, fmtBytes, timeAgo, starRow, toast, fileKind, initial, hueFor,
-  CLASSES, SUBJECTS, MAX_FILE_BYTES
+  CLASSES, SUBJECTS, MAX_FILE_BYTES, KINDS, kindShort, kindLabel
 } from './helpers.js';
 
 const view = document.getElementById('view');
@@ -15,7 +15,7 @@ const REPO = 'https://github.com/ayparth24/notes-bazaar';
 const state = {
   store: null,
   user: null,
-  filter: { q: '', classLevel: '', sort: 'new' },
+  filter: { q: '', classLevel: '', sort: 'new', kind: 'notes' },
   authMode: 'login',
   isAdmin: false,
   busy: false
@@ -127,6 +127,7 @@ function cardHtml(n) {
     <div class="chips">
       <span class="chip subject">${esc(n.subject)}</span>
       <span class="chip cls">${esc(n.classLevel)}</span>
+      <span class="chip kind">${esc(kindShort(n.kind))}</span>
       <span class="chip file">${esc(fileKind(n.fileType))}</span>
     </div>
     <div class="bottom">
@@ -149,17 +150,23 @@ function emptyHtml() {
     </div>`;
   }
   return `<div class="empty" style="grid-column:1/-1">
-    <h3>Abhi ek bhi note nahi hai</h3>
-    <p>Pehli note tumhara hi contribution ho sakta hai. Ek PDF, subject, aur bas.</p>
-    <a class="btn primary" href="#/upload">Note upload karo</a>
+    <h3>Is slot me abhi kuch nahi hai</h3>
+    <p>${esc(kindLabel(state.filter.kind))} me pehla contribution tumhara ho sakta hai. Ek PDF, subject, aur bas.</p>
+    <a class="btn primary" href="#/upload">Upload karo</a>
   </div>`;
 }
 
 async function renderBrowse() {
   view.innerHTML = `
     <h1>Notes Bazaar</h1>
-    <p class="lede">Class ke notes daalo, doosron ke notes padho. Rating aur download count se pata chalta hai
-    kaun sa note actually kaam ka hai.</p>
+    <p class="lede">Teen alag slots: notes, practice questions aur mind maps. Jo chahiye wahi kholo —
+    rating aur download count se pata chalta hai kaun sa material actually kaam ka hai.</p>
+    <div class="kinds" role="tablist" aria-label="Kya dekhna hai">
+      ${KINDS.map(
+        (k) => `<button role="tab" class="kind${state.filter.kind === k.id ? ' on' : ''}"
+          aria-selected="${state.filter.kind === k.id}" data-action="set-kind" data-kind="${k.id}">${esc(k.label)}</button>`
+      ).join('')}
+    </div>
     <div class="filters">
       <div class="search-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -245,6 +252,7 @@ async function renderNote(id) {
         <p class="meta">
           <span class="chip subject">${esc(note.subject)}</span>
           <span class="chip cls">${esc(note.classLevel)}</span>
+          <span class="chip kind">${esc(kindLabel(note.kind))}</span>
           &nbsp; <b>${esc(note.ownerName)}</b> · ${esc(timeAgo(note.createdAt))}
           ${mine ? ' · <span class="chip">tumhari note</span>' : ''}
         </p>
@@ -316,6 +324,12 @@ function renderUpload() {
         <span class="hint">Chapter ka naam likho, "notes" mat likho.</span>
       </div>
       <div class="field">
+        <label for="u-kind">Kya upload kar rahe ho?</label>
+        <select id="u-kind">
+          ${KINDS.map((k) => `<option value="${k.id}">${esc(k.label)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
         <div class="row2">
           <div class="field">
             <label for="u-subject">Subject</label>
@@ -383,6 +397,7 @@ function renderUpload() {
     const title = view.querySelector('#u-title').value.trim();
     const subject = view.querySelector('#u-subject').value.trim();
     const classLevel = view.querySelector('#u-class').value;
+    const kind = view.querySelector('#u-kind').value;
     const description = view.querySelector('#u-desc').value.trim();
     const file = fileInput.files[0];
     const fail = (msg) => { errBox.innerHTML = `<div class="notice err">${esc(msg)}</div>`; };
@@ -399,7 +414,7 @@ function renderUpload() {
     btn.disabled = true;
     btn.textContent = 'Upload ho raha hai…';
     try {
-      const note = await state.store.uploadNote({ title, subject, classLevel, description, file });
+      const note = await state.store.uploadNote({ title, subject, classLevel, kind, description, file });
       toast('Note upload ho gayi 🎉', 'ok');
       location.hash = '#/note/' + encodeURIComponent(note.id);
     } catch (err) {
@@ -472,7 +487,7 @@ async function renderAdmin() {
             (n) => `<div class="list-item">
           <a class="grow" href="#/note/${encodeURIComponent(n.id)}" style="text-decoration:none;min-width:0">
             <div class="t">${esc(n.title)}</div>
-            <div class="small muted">${esc(n.subject)} · ${esc(n.classLevel)} · ${esc(n.ownerName)} ·
+            <div class="small muted">${esc(n.subject)} · ${esc(n.classLevel)} · ${esc(kindShort(n.kind))} · ${esc(n.ownerName)} ·
               ★ ${n.ratingCount ? n.ratingAvg.toFixed(1) : '—'} · ${n.downloadCount} download</div>
           </a>
           <button class="btn sm danger" data-action="delete" data-id="${esc(n.id)}">Delete</button>
@@ -585,8 +600,15 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
+  if (action === 'set-kind') {
+    e.preventDefault();
+    state.filter.kind = el.dataset.kind;
+    await renderBrowse();
+    return;
+  }
+
   if (action === 'clear-filters') {
-    state.filter = { q: '', classLevel: '', sort: 'new' };
+    state.filter = { q: '', classLevel: '', sort: 'new', kind: state.filter.kind };
     renderBrowse();
     return;
   }

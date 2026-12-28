@@ -13,9 +13,10 @@ database, file storage aur per-user permissions — sab server side.
 
 | Cheez | Status |
 | --- | --- |
+| Teen alag slots: Notes / Practice questions / Mind maps | Chal raha hai |
 | Browse + search + class filter + sorting | Chal raha hai |
 | Signup / login / logout, refresh ke baad bhi session | Chal raha hai |
-| Note upload (PDF, JPG, PNG, TXT, DOCX) | Chal raha hai |
+| Upload (PDF, JPG, PNG, TXT, DOCX) — slot ke saath | Chal raha hai |
 | Rating (1–5 star, ek user ek note ko ek baar) | Chal raha hai |
 | Download + download count | Chal raha hai |
 | Preview (PDF / image) | Chal raha hai |
@@ -100,7 +101,9 @@ Dono stores ek hi interface dete hain (`signIn`, `listNotes`, `uploadNote`, `rat
 
 ## Database aur security
 
-`notes` aur `ratings` do tables hain, plus `profiles` (naam ke liye).
+`notes` aur `ratings` do tables hain, plus `profiles` (naam ke liye). Har note ka
+`kind` hota hai: `notes`, `questions` ya `mindmap` — isi se browse ke teen slots bante hain,
+aur check constraint database me hi galat value rok deta hai.
 
 Security browser me nahi, database me hai:
 

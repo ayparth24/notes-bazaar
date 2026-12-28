@@ -67,6 +67,7 @@ create table if not exists public.notes (
   title          text not null check (char_length(title) between 3 and 120),
   subject        text not null check (char_length(subject) between 2 and 40),
   class_level    text not null check (class_level in ('Class 9', 'Class 10', 'Class 11', 'Class 12', 'College')),
+  kind           text not null default 'notes',
   description    text check (description is null or char_length(description) <= 600),
   file_path      text not null,
   file_name      text not null,
@@ -81,6 +82,13 @@ create table if not exists public.notes (
   created_at     timestamptz not null default now()
 );
 
+-- Teen slots: notes / practice questions / mind maps
+alter table public.notes add column if not exists kind text not null default 'notes';
+alter table public.notes drop constraint if exists notes_kind_check;
+alter table public.notes add constraint notes_kind_check
+  check (kind in ('notes', 'questions', 'mindmap'));
+
+create index if not exists notes_kind_idx on public.notes (kind, created_at desc);
 create index if not exists notes_created_idx on public.notes (created_at desc);
 create index if not exists notes_rating_idx on public.notes (rating_avg desc);
 create index if not exists notes_subject_idx on public.notes (subject);

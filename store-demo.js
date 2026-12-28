@@ -57,6 +57,7 @@ function seed() {
       title: s.title,
       subject: s.subject,
       classLevel: s.classLevel,
+      kind: s.kind || 'notes',
       description: s.description,
       fileName: file,
       fileType: 'application/pdf',
@@ -102,6 +103,7 @@ const shape = (n, meId) => ({
   title: n.title,
   subject: n.subject,
   classLevel: n.classLevel,
+  kind: n.kind || 'notes',
   description: n.description || '',
   fileName: n.fileName,
   fileType: n.fileType,
@@ -179,11 +181,12 @@ export async function createDemoStore() {
       emit();
     },
 
-    async listNotes({ q = '', classLevel = '', sort = 'new' } = {}) {
+    async listNotes({ q = '', classLevel = '', sort = 'new', kind = '' } = {}) {
       await sleep(60);
       const me = state.session;
       const term = q.trim().toLowerCase();
       let rows = state.notes.filter((n) => {
+        if (kind && (n.kind || 'notes') !== kind) return false;
         if (classLevel && n.classLevel !== classLevel) return false;
         if (!term) return true;
         return [n.title, n.subject, n.description, n.ownerName]
@@ -217,7 +220,7 @@ export async function createDemoStore() {
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     },
 
-    async uploadNote({ title, subject, classLevel, description, file }) {
+    async uploadNote({ title, subject, classLevel, kind, description, file }) {
       if (!state.session) throw new Error('Pehle login karo.');
       const user = currentUser();
       if (!file) throw new Error('Koi file choose karo.');
@@ -238,6 +241,7 @@ export async function createDemoStore() {
         title: title.trim().slice(0, 120),
         subject: subject.trim().slice(0, 40),
         classLevel,
+        kind: kind || 'notes',
         description: (description || '').trim().slice(0, 600),
         fileName: file.name.slice(0, 120),
         fileType: file.type || 'application/octet-stream',

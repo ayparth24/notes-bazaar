@@ -56,6 +56,7 @@ export async function createSupabaseStore(url, key) {
     title: row.title,
     subject: row.subject,
     classLevel: row.class_level,
+    kind: row.kind || 'notes',
     description: row.description || '',
     fileName: row.file_name,
     fileType: row.file_type,
@@ -118,7 +119,7 @@ export async function createSupabaseStore(url, key) {
       if (error) throw friendly(error);
     },
 
-    async listNotes({ q = '', classLevel = '', sort = 'new' } = {}) {
+    async listNotes({ q = '', classLevel = '', sort = 'new', kind = '' } = {}) {
       let query = sb.from('notes').select('*');
       const term = cleanTerm(q);
       if (term) {
@@ -126,6 +127,7 @@ export async function createSupabaseStore(url, key) {
           `title.ilike.%${term}%,subject.ilike.%${term}%,description.ilike.%${term}%,owner_name.ilike.%${term}%`
         );
       }
+      if (kind) query = query.eq('kind', kind);
       if (classLevel) query = query.eq('class_level', classLevel);
       if (sort === 'top') query = query.order('rating_avg', { ascending: false }).order('rating_count', { ascending: false });
       else if (sort === 'downloads') query = query.order('download_count', { ascending: false });
@@ -161,7 +163,7 @@ export async function createSupabaseStore(url, key) {
       return attachMyRatings(data || []);
     },
 
-    async uploadNote({ title, subject, classLevel, description, file }) {
+    async uploadNote({ title, subject, classLevel, kind, description, file }) {
       if (!user) throw new Error('Pehle login karo.');
       if (!file) throw new Error('Koi file choose karo.');
       const path = `${user.id}/${crypto.randomUUID()}.${extOf(file.name, file.type)}`;
@@ -178,6 +180,7 @@ export async function createSupabaseStore(url, key) {
           title: title.trim().slice(0, 120),
           subject: subject.trim().slice(0, 40),
           class_level: classLevel,
+          kind: kind || 'notes',
           description: (description || '').trim().slice(0, 600) || null,
           file_path: path,
           file_name: file.name.slice(0, 120),
