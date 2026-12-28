@@ -1,0 +1,140 @@
+# Notes Bazaar
+
+Students apne notes upload karte hain, baaki log padhte hain, rate karte hain aur download karte hain.
+
+Live app: **https://ayparth24.github.io/notes-bazaar/**
+
+Ye ek asli login wala app hai, single HTML file nahi: accounts, password hashing,
+database, file storage aur per-user permissions — sab server side.
+
+---
+
+## Abhi kya chalta hai
+
+| Cheez | Status |
+| --- | --- |
+| Browse + search + class filter + sorting | Chal raha hai |
+| Signup / login / logout, refresh ke baad bhi session | Chal raha hai |
+| Note upload (PDF, JPG, PNG, TXT, DOCX) | Chal raha hai |
+| Rating (1–5 star, ek user ek note ko ek baar) | Chal raha hai |
+| Download + download count | Chal raha hai |
+| Preview (PDF / image) | Chal raha hai |
+| "Meri notes" + apni note delete | Chal raha hai |
+| Ek account se doosre phone par notes dikhna | **Backend connect hone ke baad** |
+
+App do modes me chalta hai:
+
+- **Demo mode** (abhi live hai): koi backend nahi. Accounts aur notes usi browser ke
+  `localStorage` me rehte hain. Isliye doosre device par login nahi hoga aur dost
+  ek doosre ki notes nahi dekh payenge. Banner me saaf likha rehta hai.
+- **Live mode**: Supabase (Postgres + Auth + Storage) connect hone par. Sab kuch
+  asli server par, sab log ek hi bazaar me.
+
+Live mode chalu karna 5 minute ka kaam hai — neeche dekho.
+
+---
+
+## Local chalana
+
+Koi build step nahi hai. Bas ek static server:
+
+```bash
+git clone https://github.com/ayparth24/notes-bazaar.git
+cd notes-bazaar
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+(`file://` se seedha kholne par module imports block ho jate hain, isliye server chahiye.)
+
+---
+
+## Live backend (Supabase)
+
+Supabase free tier me Auth, Postgres aur file storage teenon milte hain, isliye
+poora backend wahin hai. Frontend GitHub Pages par hi rehta hai.
+
+1. **Project banao** — [supabase.com](https://supabase.com) par GitHub se sign in karo,
+   "New project" → naam `notes-bazaar`, region `Mumbai (ap-south-1)`, database password
+   kahin save karo. Project banne me ~2 minute lagte hain.
+2. **Schema chalao** — dashboard me **SQL Editor → New query**, [`schema.sql`](schema.sql)
+   ka poora content paste karke **Run**. Ye tables, RLS policies, triggers aur
+   `notes` storage bucket bana deta hai.
+3. **Keys copy karo** — **Project Settings → API**: `Project URL` aur `anon public` key.
+4. **Config me daalo** — [`config.js`](config.js):
+
+   ```js
+   export const SUPABASE_URL = 'https://xxxxxxxx.supabase.co';
+   export const SUPABASE_ANON_KEY = 'eyJhbGciOi...';
+   ```
+
+   `anon` key public hone ke liye hi banti hai — usme sirf wahi kaam kar sakta hai
+   jo RLS policies allow karti hain. `service_role` key kabhi client me mat daalna.
+5. **Commit karo** — GitHub Pages 1 minute me naya version serve karega. Banner gayab
+   ho jayega, matlab live mode.
+
+**Email confirmation**: default me Supabase signup ke baad email confirm maangta hai.
+Testing ke liye **Authentication → Sign In / Providers → Email → "Confirm email" off**
+kar sakte ho; public app ke liye on hi rakho.
+
+---
+
+## Structure
+
+```
+index.html          app shell
+styles.css          saara CSS
+app.js              router + saare screens (browse, note, upload, mine, auth)
+config.js           backend keys (khaali = demo mode)
+helpers.js          escaping, formatting, constants
+store-demo.js       demo backend (localStorage) — sirf demo ke liye
+store-supabase.js   asli backend client
+demo-seed.js        demo mode ke sample notes + chhota PDF generator
+schema.sql          database, RLS policies, triggers, storage bucket
+```
+
+Dono stores ek hi interface dete hain (`signIn`, `listNotes`, `uploadNote`, `rate`,
+`download`, …), isliye UI ko farak nahi padta ki backend kaun sa hai.
+
+---
+
+## Database aur security
+
+`notes` aur `ratings` do tables hain, plus `profiles` (naam ke liye).
+
+Security browser me nahi, database me hai:
+
+- **Row Level Security** har table par on hai. Padhna sabke liye, likhna sirf login
+  wale user ke liye, aur apni row par hi.
+- **Ek user, ek note, ek rating** — `ratings` ka primary key `(note_id, user_id)` hai,
+  isliye duplicate rating database hi rok deta hai.
+- **Apni note rate nahi kar sakte** — trigger check karta hai.
+- **Uploader ka naam client se nahi aata** — `prepare_note` trigger `auth.users` se
+  khud bharta hai, isliye koi doosre ka naam use nahi kar sakta.
+- **File path** `<user_id>/<random>.<ext>` hona zaroori hai, aur storage policy bhi
+  wahi check karti hai — koi doosre ki folder me upload nahi kar sakta.
+- **Download aur rating counters** client nahi badal sakta: `update` sirf title,
+  subject, class aur description columns par granted hai; counters trigger aur
+  `increment_download()` function se badhte hain.
+- **File limits**: 20 MB, sirf PDF/PNG/JPG/TXT/DOCX — bucket level par bhi enforced.
+- UI me har user-generated string `esc()` se guzarti hai (XSS se bachne ke liye).
+
+Demo mode me passwords PBKDF2-SHA256 (120k iterations) se hash hote hain, par wo
+security sirf dikhawa hai — data user ke apne browser me hai. Isliye demo mode
+sirf preview ke liye hai.
+
+---
+
+## Abhi nahi hai (aage ka kaam)
+
+- Comments / questions per note
+- Report / moderation queue (abhi koi bhi kuch bhi upload kar sakta hai)
+- College/branch ke hisaab se filtering
+- Profile page (apni saari notes ek jagah, naam badalna)
+- Rate limiting (ek user bahut saari uploads na kar de)
+
+---
+
+## License
+
+MIT — [`LICENSE`](LICENSE).
