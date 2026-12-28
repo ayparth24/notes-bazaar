@@ -76,7 +76,13 @@ export async function createSupabaseStore(url, key) {
     return rows.map((r) => mapNote(r, mine.get(r.id)));
   }
 
-  const cleanTerm = (q) => String(q || '').replace(/[,()%*\\]/g, ' ').trim();
+  // PostgREST filter syntax ke special characters hata do. Query khud
+  // parameterised jaati hai — yahan sirf filter grammar saaf kar rahe hain.
+  const cleanTerm = (q) =>
+    String(q || '')
+      .replace(/[,()%*\\'"`;:]/g, ' ')
+      .trim()
+      .slice(0, 80);
 
   return {
     mode: 'live',
@@ -135,6 +141,13 @@ export async function createSupabaseStore(url, key) {
       if (!data) return null;
       const [shaped] = await attachMyRatings([data]);
       return shaped;
+    },
+
+    async isAdmin() {
+      if (!user) return false;
+      const { data, error } = await sb.rpc('is_admin');
+      if (error) return false;
+      return Boolean(data);
     },
 
     async myNotes() {

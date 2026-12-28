@@ -118,6 +118,26 @@ Security browser me nahi, database me hai:
   `increment_download()` function se badhte hain.
 - **File limits**: 20 MB, sirf PDF/PNG/JPG/TXT/DOCX — bucket level par bhi enforced.
 - UI me har user-generated string `esc()` se guzarti hai (XSS se bachne ke liye).
+- **SQL injection**: client kabhi SQL nahi likhta. Sab kuch supabase-js se jaata hai, jo
+  PostgREST ko parameterised request bhejta hai (values query string me nahi, proper
+  filters/RPC arguments me). `schema.sql` me koi dynamic SQL (`execute ... ||`) nahi hai,
+  sab fixed statements aur parameters hain. Login Supabase Auth (GoTrue) handle karta hai.
+  Search box se filter grammar ke characters (comma, brackets, %, *, quotes, backtick,
+  semicolon, colon) hata diye jaate hain, taaki koi `or=` filter me apna expression na ghusa sake.
+  Test: `' OR 1=1 --`, `admin'--`, `" OR ""="` login aur upload dono me daal ke dekha —
+  koi bypass nahi, sirf normal validation error.
+
+### Admin account
+
+Admin ek **alag account** hai, kisi user row par flag nahi:
+
+- `public.admins` table — apni `id`, apna `user_id`, `role`. Is table par koi RLS policy
+  nahi hai, matlab koi client (admin ho ya na ho) isse padh ya likh nahi sakta.
+- Admin banane ka ek hi raasta: SQL editor me
+  `insert into public.admins (user_id, role) select id, 'owner' from auth.users where email = '<admin ka email>';`
+- Admin ko extra power sirf RLS policy se milti hai (`admins can delete any note`), aur
+  har delete `admin_actions` me log hota hai. Browser me button chhupana sirf UI hai —
+  asli check database me hota hai.
 
 Demo mode me passwords PBKDF2-SHA256 (120k iterations) se hash hote hain, par wo
 security sirf dikhawa hai — data user ke apne browser me hai. Isliye demo mode

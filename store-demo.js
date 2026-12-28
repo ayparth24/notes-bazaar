@@ -204,6 +204,11 @@ export async function createDemoStore() {
       return n ? shape(n, state.session) : null;
     },
 
+    // Demo mode me admin nahi hota: admin rights sirf server side milte hain.
+    async isAdmin() {
+      return false;
+    },
+
     async myNotes() {
       await sleep(40);
       return state.notes

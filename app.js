@@ -17,6 +17,7 @@ const state = {
   user: null,
   filter: { q: '', classLevel: '', sort: 'new' },
   authMode: 'login',
+  isAdmin: false,
   busy: false
 };
 
@@ -36,8 +37,10 @@ async function boot() {
     state.store = await createDemoStore();
   }
   state.user = state.store.getUser();
-  state.store.onChange((user) => {
+  await refreshAdmin();
+  state.store.onChange(async (user) => {
     state.user = user;
+    await refreshAdmin();
     renderHeader();
     route();
   });
@@ -48,6 +51,14 @@ async function boot() {
 }
 
 /* ------------------------------- chrome ------------------------------- */
+
+async function refreshAdmin() {
+  try {
+    state.isAdmin = await state.store.isAdmin();
+  } catch (err) {
+    state.isAdmin = false;
+  }
+}
 
 function renderBanner() {
   const demo = state.store.mode === 'demo';
@@ -68,6 +79,17 @@ function renderHeader() {
       )}</span>
        <button class="btn sm ghost" data-action="logout">Logout</button>`
     : '<a class="btn sm primary" href="#/auth">Login</a>';
+
+  const existing = nav.querySelector('[data-nav="admin"]');
+  if (state.isAdmin && !existing) {
+    const link = document.createElement('a');
+    link.href = '#/admin';
+    link.dataset.nav = 'admin';
+    link.textContent = 'Admin';
+    nav.appendChild(link);
+  } else if (!state.isAdmin && existing) {
+    existing.remove();
+  }
 }
 
 function markNav(page) {
@@ -88,6 +110,7 @@ async function route() {
     if (page === 'note' && parts[1]) return await renderNote(decodeURIComponent(parts[1]));
     if (page === 'upload') return renderUpload();
     if (page === 'mine') return await renderMine();
+    if (page === 'admin') return await renderAdmin();
     if (page === 'auth') return renderAuth();
     return await renderBrowse();
   } catch (err) {
@@ -212,6 +235,7 @@ async function renderNote(id) {
     return;
   }
   const mine = Boolean(state.user && note.ownerId === state.user.id);
+  const canDelete = mine || state.isAdmin;
 
   view.innerHTML = `
     <a class="btn ghost sm" href="#/">← Wapas</a>
@@ -234,7 +258,7 @@ async function renderNote(id) {
         <div class="actions">
           <button class="btn primary" data-action="download" data-id="${esc(note.id)}">⬇ Download</button>
           <button class="btn" data-action="preview" data-id="${esc(note.id)}">Preview</button>
-          ${mine ? `<button class="btn danger" data-action="delete" data-id="${esc(note.id)}">Delete</button>` : ''}
+          ${canDelete ? `<button class="btn danger" data-action="delete" data-id="${esc(note.id)}">Delete</button>` : ''}
         </div>
         <p class="small muted" style="margin:14px 0 0">${esc(note.fileName)} · ${esc(fileKind(note.fileType))} · ${esc(fmtBytes(note.fileSize))}</p>
       </div>
@@ -422,6 +446,45 @@ async function renderMine() {
   }
 }
 
+/* -------------------------------- admin -------------------------------- */
+
+async function renderAdmin() {
+  if (!state.isAdmin) {
+    view.innerHTML = `<div class="empty">
+      <h3>Admin area</h3>
+      <p>Ye sirf admin account ke liye hai. Admin rights server side set hote hain —
+      database me alag admin table hai, browser me koi switch nahi.</p>
+      <a class="btn" href="#/">Browse par wapas</a>
+    </div>`;
+    return;
+  }
+  view.innerHTML = `<h1>Admin</h1>
+    <p class="lede">Moderation: yahan se kisi bhi note ko delete kar sakte ho. Delete database
+    policy se hota hai, sirf button chhupane se nahi.</p>
+    <div class="stack" id="admin-list"><p class="loading">Load ho raha hai…</p></div>`;
+
+  const box = view.querySelector('#admin-list');
+  try {
+    const notes = await state.store.listNotes({ q: '', classLevel: '', sort: 'new' });
+    box.innerHTML = notes.length
+      ? notes
+          .map(
+            (n) => `<div class="list-item">
+          <a class="grow" href="#/note/${encodeURIComponent(n.id)}" style="text-decoration:none;min-width:0">
+            <div class="t">${esc(n.title)}</div>
+            <div class="small muted">${esc(n.subject)} · ${esc(n.classLevel)} · ${esc(n.ownerName)} ·
+              ★ ${n.ratingCount ? n.ratingAvg.toFixed(1) : '—'} · ${n.downloadCount} download</div>
+          </a>
+          <button class="btn sm danger" data-action="delete" data-id="${esc(n.id)}">Delete</button>
+        </div>`
+          )
+          .join('')
+      : '<p class="muted">Koi note nahi hai.</p>';
+  } catch (err) {
+    box.innerHTML = `<div class="notice err">${esc(err.message)}</div>`;
+  }
+}
+
 /* --------------------------------- auth -------------------------------- */
 
 function renderAuth() {
@@ -579,6 +642,7 @@ document.addEventListener('click', async (e) => {
       toast('Note delete ho gayi', 'ok');
       if (location.hash.startsWith('#/note/')) location.hash = '#/mine';
       else if (location.hash === '#/mine') renderMine();
+      else if (location.hash === '#/admin') renderAdmin();
       else paintNotes();
     } catch (err) {
       toast(err.message, 'err');

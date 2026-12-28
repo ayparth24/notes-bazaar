@@ -290,3 +290,105 @@ create policy "users delete their own files"
 -- Ho gaya. Ab Settings -> API se Project URL aur anon public key copy karke
 -- js/config.js me daalo, aur README ka "Live backend" step follow karo.
 -- ============================================================================
+
+-- ============================================================================
+-- Admin — ek ALAG account, apni alag row ke saath
+--
+-- Admin kisi normal user row par flag nahi hai. Wo apna hi account hai
+-- (apna email/login) aur uski pehchaan is alag table me hai, apne id ke saath.
+-- Is table par koi RLS policy nahi hai: matlab koi bhi client — admin ho ya
+-- na ho — isme padh ya likh nahi sakta. Admin banane ka ek hi raasta hai:
+-- SQL editor (ya service_role), yani server side.
+-- ============================================================================
+
+create table if not exists public.admins (
+  id         uuid primary key default gen_random_uuid(),   -- admin ki apni id
+  user_id    uuid not null unique references auth.users (id) on delete cascade,
+  role       text not null default 'moderator' check (role in ('moderator', 'owner')),
+  note       text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.admins enable row level security;
+-- Jaan-boojh kar koi policy nahi: client ke liye table band hai.
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (select 1 from public.admins a where a.user_id = auth.uid());
+$$;
+
+revoke all on function public.is_admin() from public;
+grant execute on function public.is_admin() to authenticated, anon;
+
+-- Admin kisi bhi note ko delete kar sakta hai (moderation), aur uski file bhi.
+drop policy if exists "admins can delete any note" on public.notes;
+create policy "admins can delete any note"
+  on public.notes for delete to authenticated
+  using (public.is_admin());
+
+drop policy if exists "admins can delete any file" on storage.objects;
+create policy "admins can delete any file"
+  on storage.objects for delete to authenticated
+  using (bucket_id = 'notes' and public.is_admin());
+
+-- Admin ne kya kiya, uska record.
+create table if not exists public.admin_actions (
+  id          uuid primary key default gen_random_uuid(),
+  admin_id    uuid not null references public.admins (id) on delete cascade,
+  action      text not null,
+  target_note uuid,
+  created_at  timestamptz not null default now()
+);
+
+alter table public.admin_actions enable row level security;
+
+drop policy if exists "admins can read their actions" on public.admin_actions;
+create policy "admins can read their actions"
+  on public.admin_actions for select to authenticated
+  using (public.is_admin());
+
+create or replace function public.log_note_delete()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  admin_row uuid;
+begin
+  select a.id into admin_row
+    from public.admins a
+   where a.user_id = auth.uid();
+
+  if admin_row is not null and old.owner_id <> auth.uid() then
+    insert into public.admin_actions (admin_id, action, target_note)
+    values (admin_row, 'delete_note', old.id);
+  end if;
+
+  return old;
+end;
+$$;
+
+drop trigger if exists notes_admin_audit on public.notes;
+create trigger notes_admin_audit
+  after delete on public.notes
+  for each row execute function public.log_note_delete();
+
+-- ---------------------------------------------------------------------------
+-- Admin account banane ka tarika (ek hi baar):
+--   1. App kholo, us email se sign up karo jo admin ke liye hai
+--      (jaise notes.bazaar.admin@gmail.com). Ye ek alag account hai.
+--   2. Yahan SQL editor me chalao:
+--        insert into public.admins (user_id, role, note)
+--        select id, 'owner', 'main admin'
+--          from auth.users
+--         where email = 'notes.bazaar.admin@gmail.com';
+--   3. Us account se login karo — app me "Admin" tab dikhega.
+-- Admin banane ke liye koi client-side raasta nahi hai, aur koi user
+-- apne aap ko admin nahi bana sakta.
+-- ---------------------------------------------------------------------------
