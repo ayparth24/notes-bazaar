@@ -1,6 +1,6 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY, isConfigured } from './config.js';
 import {
-  esc, fmtBytes, timeAgo, starRow, toast, fileKind, initial,
+  esc, fmtBytes, timeAgo, starRow, toast, fileKind, initial, hueFor,
   CLASSES, SUBJECTS, MAX_FILE_BYTES
 } from './helpers.js';
 
@@ -99,7 +99,7 @@ async function route() {
 
 function cardHtml(n) {
   return `
-  <a class="card" href="#/note/${encodeURIComponent(n.id)}">
+  <a class="card" style="--h:${hueFor(n.subject)}" href="#/note/${encodeURIComponent(n.id)}">
     <div class="title">${esc(n.title)}</div>
     <div class="chips">
       <span class="chip subject">${esc(n.subject)}</span>
@@ -216,7 +216,7 @@ async function renderNote(id) {
   view.innerHTML = `
     <a class="btn ghost sm" href="#/">← Wapas</a>
     <div class="detail" style="margin-top:14px">
-      <div class="panel">
+      <div class="panel" style="--h:${hueFor(note.subject)}">
         <h1>${esc(note.title)}</h1>
         <p class="meta">
           <span class="chip subject">${esc(note.subject)}</span>

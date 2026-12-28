@@ -69,6 +69,16 @@ export function fileKind(mime) {
   return FILE_KINDS[mime] || String(mime || '').split('/').pop().toUpperCase().slice(0, 4) || 'FILE';
 }
 
+// Subject ke naam se ek rainbow hue — sirf blue/violet/pink/amber ke beech.
+// Green (90-165) aur red (0-20, 340-360) jaan-boojh kar chhode hue hain.
+const HUES = [205, 222, 250, 272, 295, 320, 34, 50];
+
+export function hueFor(text) {
+  let h = 0;
+  for (const ch of String(text || '')) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+  return HUES[h % HUES.length];
+}
+
 export function initial(name) {
   return String(name || '?').trim().charAt(0).toUpperCase() || '?';
 }
