@@ -55,6 +55,15 @@ python3 -m http.server 8000
 Supabase free tier me Auth, Postgres aur file storage teenon milte hain, isliye
 poora backend wahin hai. Frontend GitHub Pages par hi rehta hai.
 
+**Ye project pehle se configured hai.** Live site ab demo mode me nahi chalti:
+
+- Supabase project: `notes-bazaar`, region **South Asia (Mumbai)**, ref `myoxbtfyvbukhnfbgovg`
+- Schema chala hua hai: tables, RLS policies, triggers aur `notes` storage bucket sab maujood
+- Signup par **email confirmation off** hai (school project ke liye), isliye account bante hi login ho jata hai
+- Site URL `https://ayparth24.github.io/notes-bazaar/` par set hai
+
+Neeche ke steps sirf tab chahiye jab naya project banana ho.
+
 1. **Project banao** — [supabase.com](https://supabase.com) par GitHub se sign in karo,
    "New project" → naam `notes-bazaar`, region `Mumbai (ap-south-1)`, database password
    kahin save karo. Project banne me ~2 minute lagte hain.
@@ -175,3 +184,14 @@ sirf preview ke liye hai.
 ## License
 
 MIT — [`LICENSE`](LICENSE).
+
+**Admin account.** Admin ek alag account hai, kisi normal user par flag nahi. Jo account
+admin banana hai us se pehle app par sign up karo, phir SQL editor me:
+
+```sql
+insert into public.admins (user_id, role, note)
+select id, 'owner', 'main admin' from auth.users where email = '<admin ka email>';
+```
+
+Ab us account se login karne par "Admin" tab dikhega. Is project me admin account
+`livee072+notesbazaar@gmail.com` hai (role `owner`).
